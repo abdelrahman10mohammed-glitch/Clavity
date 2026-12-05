@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+
+# Build & Packaging
+_build/
+_dist/
+build/
+dist/
+*.spec
+*.exe
+
+# Local User Data & Binaries
+bin/*.exe
+projects/
+presets/*.json
+shortcuts.json
+*.log
