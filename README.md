@@ -41,7 +41,7 @@
 
 Don't want to install Python or build from source?
 1. Go to the [**Releases**](https://github.com/abdelrahman10mohammed-glitch/Clavity/releases/latest) page.
-2. Download `Clavity-Portable-Windows.zip`.
+2. Download `Clavity-Setup.exe`.
 3. Extract the folder and double-click **`Clavity.exe`** — works 100% offline with FFmpeg & all libraries bundled!
 
 ---
