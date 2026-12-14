@@ -29,15 +29,17 @@ def list_projects() -> List[Dict]:
             try:
                 with open(proj_file, "r", encoding="utf-8") as f:
                     data = json.load(f)
+                mtime = os.path.getmtime(proj_file)
                 items.append({
                     "name": data.get("name", entry),
                     "path": proj_file,
                     "updated_at": data.get("updated_at", ""),
+                    "mtime": mtime,
                     "track_count": len(data.get("tracks", [])),
                 })
             except Exception:
                 pass
-    items.sort(key=lambda x: x["updated_at"], reverse=True)
+    items.sort(key=lambda x: (x["updated_at"], x["mtime"]), reverse=True)
     return items
 
 
@@ -110,6 +112,7 @@ def load_project_file(proj_file: str) -> Tuple[str, List[Track], MasteringSettin
                     src_end=float(cd["src_end"]),
                     tl_start=float(cd["tl_start"]),
                     label=cd.get("label", ""),
+                    source_track_id=cd.get("source_track_id", ""),
                 )
                 for cd in td.get("clips", [])
             ],

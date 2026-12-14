@@ -9,6 +9,14 @@ def get_app_dir() -> str:
     return os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 
+def get_user_data_dir() -> str:
+    """Centralized per-user data directory so all updates share the same projects & settings."""
+    local_app = os.environ.get("LOCALAPPDATA") or os.path.expanduser("~")
+    d = os.path.join(local_app, "Clavity")
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
 def _resolve_resource(rel_path: str) -> str:
     app_dir = get_app_dir()
     p = os.path.join(app_dir, rel_path)
@@ -39,16 +47,16 @@ def get_icon_path() -> str:
 
 
 def get_presets_dir() -> str:
-    d = os.path.join(get_app_dir(), "presets")
+    d = os.path.join(get_user_data_dir(), "presets")
     os.makedirs(d, exist_ok=True)
     return d
 
 
 def get_projects_dir() -> str:
-    d = os.path.join(get_app_dir(), "projects")
+    d = os.path.join(get_user_data_dir(), "projects")
     os.makedirs(d, exist_ok=True)
     return d
 
 
 def get_shortcuts_path() -> str:
-    return os.path.join(get_app_dir(), "shortcuts.json")
+    return os.path.join(get_user_data_dir(), "shortcuts.json")
